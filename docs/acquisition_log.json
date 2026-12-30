@@ -25,7 +25,7 @@
         "wind_speed_10m",
         "snow_depth"
     ],
-    "parquet_file": "weather_data.parquet",
+    "parquet_file": "data/weather_data.parquet",
     "shape": [
         52560,
         7

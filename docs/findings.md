@@ -2,7 +2,7 @@
 
 **Pair:** Omar FARHAT, Omar FATHI · **Dataset:** Open-Meteo Historical Weather API, Grenoble, Chamrousse and Voiron (October 2024 – September 2026) · **Date:** 12 November 2026
 
-**Rows × columns:** 52,560 × 7 · **File:** `Results/weather_data.parquet` (Parquet)
+**Rows × columns:** 52,560 × 7 · **File:** [weather_data.parquet](../data/weather_data.parquet) (Parquet)
 
 ---
 
@@ -41,22 +41,22 @@ Keep all rows. No imputation or removal is necessary. The dataset remains unchan
 **Per numeric column of interest:**
 
 | Column | min | median | max | Impossible values | Ambiguous values |
-|---|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---|
 | temperature_2m (°C) | -15.0 | 10.3 | 38.7 | 0 detected | Not assessed |
 | relative_humidity_2m (%) | 6 | 77 | 100 | 0 | Not assessed |
 | precipitation (mm) | 0 | 0 | 15.7 | 0 | Not assessed |
 | wind_speed_10m (km/h) | 0 | 3.7 | 31.1 | 0 | Not assessed |
 | snow_depth (m) | 0 | 0 | 1.61 | 0 | Not assessed |
 
-**Impossible** — violates the constraints of the data (a negative duration).
+**Impossible** — violates the physical constraints of weather data (for example, negative precipitation or humidity above 100%).
 
 No physically invalid humidity, precipitation, wind speed or snow depth values were detected. The observed temperature range is plausible. No rows were removed.
 
-**Extreme but plausible**.
+**Extreme but plausible.**
 
 The boxplots show potential outliers, especially for precipitation, wind speed and snow depth. These extreme values may represent real weather events, so we decided to keep them. The exact number of statistical outliers was not calculated.
 
-**Ambiguous** — cannot be resolved from the file alone (a zero-distance trip).
+**Ambiguous** — a value that cannot be interpreted confidently without additional information.
 
 Zero precipitation and zero snow depth are valid weather observations. We did not identify any confirmed ambiguous values, but we did not perform a separate ambiguity count.
 
@@ -88,8 +88,7 @@ No missing hourly timestamps were detected for the three locations. The dataset 
 
 **Timezone:**
 
-The exact timezone representation should be confirmed from the acquisition notebook or the timestamp metadata. The absence of gaps alone does not establish whether timestamps are timezone-aware or timezone-naive.
-
+The timestamps were converted to datetime values for the analysis. We checked hourly continuity, but did not separately verify their timezone representation.
 
 ---
 
@@ -118,6 +117,8 @@ This conclusion would be incorrect because our dataset only covers three locatio
 Adding more observations from the same three locations would not solve the geographical coverage problem.
 
 To make conclusions about all of France, we would need data from many other regions and different geographical environments.
+
+---
 
 ## 5. What you need to do next
 
